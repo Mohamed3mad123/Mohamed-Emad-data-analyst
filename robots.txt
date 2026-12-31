@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamed3mad123.github.io/Mohamed-Emad-data-analyst/sitemap.xml

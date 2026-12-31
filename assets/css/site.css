@@ -136,3 +136,22 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--font-display)}
 
 .depi-education{display:flex;align-items:center;gap:12px}
 .depi-education>img{width:56px;height:48px;object-fit:contain;flex:0 0 auto}
+
+/* Homepage certificates and DEPI graduation project */
+.home-certificates{background:#fff;border-block:1px solid var(--line)}
+.home-certificate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.home-certificate-card{overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:#fff;transition:transform .2s,box-shadow .2s}
+.home-certificate-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.home-certificate-card img{width:100%;aspect-ratio:1.42/1;object-fit:contain;padding:10px;background:#eef2f5}
+.home-certificate-card span{display:grid;gap:4px;padding:15px 16px}
+.home-certificate-card strong{font:700 13px/1.4 var(--font-display);color:var(--ink)}
+.home-certificate-card small{font-size:11px;color:var(--muted)}
+.project-video-section{margin:0 0 42px}
+.project-video-section h2{margin:0 0 8px;font-size:27px}
+.project-video-section p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.depi-project-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}
+.depi-project-actions .button{min-height:44px}
+.depi-gallery{margin-top:34px}
+.depi-gallery img{aspect-ratio:16/10}
+@media(max-width:900px){.home-certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.home-certificate-grid{grid-template-columns:1fr}}

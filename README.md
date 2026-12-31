@@ -22,18 +22,6 @@ A responsive, multi-page portfolio for Mohamed Emad Hamdy, focused on Data Analy
 
 No build system or package installation is required.
 
-## Run locally
-
-Open index.html in a browser, or serve the folder with a local static web server.
-
-For example, with Python:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit http://localhost:8000.
-
 ## Publish with GitHub Pages
 
 1. Open the repository Settings.

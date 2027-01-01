@@ -243,3 +243,47 @@ body.data-cursor-active #data-cursor-glow{opacity:1}
 @media(prefers-reduced-motion:reduce){
   #data-ambient,#data-cursor-glow{display:none}
 }
+
+
+/* White canvas by default; reveal data graphics only in the pointer spotlight. */
+:root{
+  --bg:#fff;
+  --surface:#fff;
+  --surface-soft:#fff;
+}
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) .section-muted,
+html:not([data-theme="dark"]) .page-hero,
+html:not([data-theme="dark"]) .proof-strip,
+html:not([data-theme="dark"]) .home-certificates{
+  background:#fff;
+}
+#data-ambient{
+  opacity:0;
+  background:transparent;
+  -webkit-mask-image:radial-gradient(circle 285px at var(--pointer-x,50%) var(--pointer-y,50%),#000 0%,rgba(0,0,0,.9) 52%,transparent 100%);
+  mask-image:radial-gradient(circle 285px at var(--pointer-x,50%) var(--pointer-y,50%),#000 0%,rgba(0,0,0,.9) 52%,transparent 100%);
+  transition:opacity .28s ease;
+}
+#data-ambient span{
+  color:#245b85;
+  opacity:.92;
+  font-weight:800;
+  text-shadow:0 2px 12px rgba(36,91,133,.18);
+}
+body.data-cursor-active #data-ambient{opacity:1}
+body.data-cursor-active #data-ambient span{opacity:.92}
+#data-cursor-glow{
+  width:480px;
+  height:480px;
+  opacity:0;
+  background:radial-gradient(circle,rgba(36,91,133,.10) 0%,rgba(36,91,133,.045) 38%,transparent 72%);
+  transition:opacity .28s ease;
+}
+body.data-cursor-active #data-cursor-glow{opacity:1}
+@media(max-width:680px){
+  #data-ambient,#data-cursor-glow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #data-ambient,#data-cursor-glow{display:none}
+}

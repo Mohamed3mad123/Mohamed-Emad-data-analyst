@@ -113,17 +113,30 @@
   if(languageButton)languageButton.addEventListener("click",function(){setLanguage(root.lang==="ar"?"en":"ar");});
   setLanguage(localStorage.getItem("portfolio-language")==="ar"?"ar":"en");
 
-  // Low-contrast floating data symbols and a soft pointer-following glow.
+  // Reveal the data-inspired background only around an active mouse pointer.
   if(!document.getElementById("data-ambient")){
     var ambient=document.createElement("div");ambient.id="data-ambient";ambient.setAttribute("aria-hidden","true");
-    ["POWER BI","SQL","PYTHON","DAX","010101","Σ KPI","↗ 24.8%","▥ SALES","DATA","∑ 125,480","JOIN","📊","CSV","MODEL","ETL","↘ 8.2%"].forEach(function(label,i){
+    ["POWER BI","SQL","PYTHON","DAX","010101","Σ KPI","↗ 24.8%","▥ SALES","DATA","∑ 125,480","JOIN","📊","CSV","MODEL","ETL","↘ 8.2%","TABLEAU","VLOOKUP","SUMIFS","42.6%","1,024,800"].forEach(function(label,i){
       var node=document.createElement("span");node.textContent=label;
       node.style.left=((i*37)%94)+"%";node.style.top=((i*23)%91)+"%";node.style.animationDelay=(-i*1.7)+"s";node.style.fontSize=(10+(i%4)*3)+"px";ambient.appendChild(node);
     });
     document.body.prepend(ambient);
     var glow=document.createElement("div");glow.id="data-cursor-glow";glow.setAttribute("aria-hidden","true");document.body.prepend(glow);
-    if(window.matchMedia("(pointer:fine)").matches){
-      document.addEventListener("mousemove",function(e){glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";});
-    }else{glow.style.display="none";}
+    var pointerFine=window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+    var hideCursorTimer=null;
+    if(pointerFine && !reducedMotion){
+      document.addEventListener("pointermove",function(e){
+        document.documentElement.style.setProperty("--pointer-x",e.clientX+"px");
+        document.documentElement.style.setProperty("--pointer-y",e.clientY+"px");
+        glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";
+        document.body.classList.add("data-cursor-active");
+        if(hideCursorTimer)window.clearTimeout(hideCursorTimer);
+        hideCursorTimer=window.setTimeout(function(){document.body.classList.remove("data-cursor-active");},1100);
+      },{passive:true});
+      document.addEventListener("pointerleave",function(){document.body.classList.remove("data-cursor-active");});
+    }else{
+      ambient.style.display="none";
+      glow.style.display="none";
+    }
   }
 })();

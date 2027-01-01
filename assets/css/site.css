@@ -224,3 +224,26 @@ html:not([data-theme="dark"]) .proof-strip,
 html:not([data-theme="dark"]) .home-certificates{
   background:#fff;
 }
+
+
+/* Subtle hover motion for interactive cards and controls. */
+@media (hover:hover) and (pointer:fine) {
+  .project-card,.contact-method,.home-certificate-card,.certificate-card,
+  .service-card,.timeline-card,.skill-panel,.info-panel {
+    transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+  }
+  .project-card:hover,.home-certificate-card:hover,.certificate-card:hover,
+  .service-card:hover,.timeline-card:hover,.skill-panel:hover,.info-panel:hover {
+    transform:translateY(-4px);
+    box-shadow:0 14px 32px rgba(22,54,78,.10);
+    border-color:var(--accent);
+  }
+  .contact-method:hover{transform:translateX(5px);border-color:var(--accent)}
+  .button:hover,.nav-cta:hover,.utility-button:hover{transform:translateY(-2px)}
+  .project-image img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .project-card:hover .project-image img{transform:scale(1.045)}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card,.contact-method,.home-certificate-card,.certificate-card,
+  .service-card,.timeline-card,.skill-panel,.info-panel{transition:none!important}
+}
